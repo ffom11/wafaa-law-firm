@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب وفاء عبدالعزيز للمحاماة | Wafaa Abdulaziz Law Firm</title>
+    <meta name="description" content="خدمات قانونية متخصصة وموثوقة في المملكة العربية السعودية بخبرة تزيد عن 10 سنوات">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark-blue: #0f1f33;
+            --secondary-dark-blue: #1a2f4b;
+            --accent-gold: #d4af37;
+            --light-gold: #f4e5c2;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #1a1a2e;
+            --text-light: #6c757d;
+            --border-color: #e0e0e0;
+            --mobile-padding: 1.5rem;
+            --mobile-header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--light-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark-blue), var(--secondary-dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .loading-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--mobile-header-height);
+            background: rgba(15, 31, 51, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        header.scrolled {
+            background: rgba(15, 31, 51, 0.98);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 var(--mobile-padding);
+            height: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .language-toggle {
+            background: linear-gradient(135deg, var(--accent-gold), var(--light-gold));
+            color: var(--primary-dark-blue);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .language-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: var(--mobile-header-height);
+            left: 0;
+            width: 100%;
+            height: calc(100vh - var(--mobile-header-height));
+            background: linear-gradient(135deg, var(--primary-dark-blue), var(--secondary-dark-blue));
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark-blue), var(--secondary-dark-blue));
+            color: var(--white);
+            padding: 7rem var(--mobile-padding) 3rem;
+            text-align: center;
+            margin-top: var(--mobile-header-height);
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--light-gold));
+            color: var(--primary-dark-blue);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: 2px solid var(--accent-gold);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark-blue);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem var(--mobile-padding);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark-blue);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary-dark-blue), var(--secondary-dark-blue));
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .about-image i {
+            font-size: 5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            color: var(--primary-dark-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, var(--light-gray), var(--white));
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            color: var(--primary-dark-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .service-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Service Detail Pages */
+        .service-detail {
+            display: none;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .service-detail.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-detail-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .service-detail-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark-blue);
+            font-weight: 700;
+        }
+
+        .service-detail-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .service-detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .service-detail-section h3 {
+            color: var(--primary-dark-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .service-detail-section p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .service-detail-section ul {
+            list-style: none;
+            padding-right: 1.5rem;
+        }
+
+        .service-detail-section li {
+            color: var(--text-light);
+            line-height: 2;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .service-detail-section li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .back-to-services {
+            background: linear-gradient(135deg, var(--accent-gold), var(--light-gold));
+            color: var(--primary-dark-blue);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .back-to-services:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .testimonial-text {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: var(--primary-dark-blue);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-role {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--light-gray), var(--white));
+            padding: 2rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-dark-blue), var(--secondary-dark-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(26, 47, 75, 0.3);
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            color: var(--primary-dark-blue);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .contact-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .map-container {
+            height: 250px;
+            background: var(--light-gray);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: linear-gradient(135deg, var(--light-gray), var(--white));
+            padding: 2rem 1.5rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark-blue);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            z-index: 1000;
+            animation: whatsappPulse 2s infinite;
+        }
+
+        @keyframes whatsappPulse {
+            0% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3); }
+            50% { box-shadow: 0 8px 35px rgba(37, 211, 102, 0.5); }
+            100% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3); }
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark-blue), var(--secondary-dark-blue));
+            color: var(--white);
+            padding: 3rem var(--mobile-padding) 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            line-height: 2;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--light-gold));
+            color: var(--primary-dark-blue);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .scroll-to-top.visible {
+            display: flex;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            :root {
+                --mobile-padding: 3rem;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero p {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">⚖️</div>
+            <p>مكتب وفاء عبدالعزيز للمحاماة</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-content">
+            <a href="#home" class="logo">
+                <i class="fas fa-balance-scale"></i>
+                <span data-ar="مكتب وفاء عبدالعزيز" data-en="Wafaa Abdulaziz">مكتب وفاء عبدالعزيز</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                <li><a href="#about" data-ar="من نحن" data-en="About">من نحن</a></li>
+                <li><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+                <li><a href="#testimonials" data-ar="آراء العملاء" data-en="Testimonials">آراء العملاء</a></li>
+                <li><a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+            </ul>
+            <button class="language-toggle" onclick="toggleLanguage()">EN</button>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" onclick="toggleMobileMenu()" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+            <li><a href="#about" onclick="toggleMobileMenu()" data-ar="من نحن" data-en="About">من نحن</a></li>
+            <li><a href="#services" onclick="toggleMobileMenu()" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+            <li><a href="#testimonials" onclick="toggleMobileMenu()" data-ar="آراء العملاء" data-en="Testimonials">آراء العملاء</a></li>
+            <li><a href="#contact" onclick="toggleMobileMenu()" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+        </ul>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1 data-ar="مكتب وفاء عبدالعزيز للمحاماة" data-en="Wafaa Abdulaziz Law Firm">مكتب وفاء عبدالعزيز للمحاماة</h1>
+            <p data-ar="خدمات قانونية متخصصة وموثوقة في المملكة العربية السعودية بخبرة تزيد عن 10 سنوات" data-en="Specialized and trusted legal services in the Kingdom of Saudi Arabia with over 10 years of experience">
+                خدمات قانونية متخصصة وموثوقة في المملكة العربية السعودية بخبرة تزيد عن 10 سنوات
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    <span data-ar="احجز استشارة" data-en="Book Consultation">احجز استشارة</span>
+                </a>
+                <a href="#services" class="btn-secondary">
+                    <i class="fas fa-gavel"></i>
+                    <span data-ar="استكشف خدماتنا" data-en="Explore Our Services">استكشف خدماتنا</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title" data-ar="من نحن" data-en="About Us">من نحن</h2>
+        <p class="section-subtitle" data-ar="تعرف على مكتبنا وفريقنا القانوني المتميز" data-en="Get to know our firm and distinguished legal team">
+            تعرف على مكتبنا وفريقنا القانوني المتميز
+        </p>
+        
+        <div class="about-content">
+            <div class="about-image" data-aos="fade-right">
+                <i class="fas fa-balance-scale"></i>
+                <h3 data-ar="المحامية وفاء عبدالعزيز" data-en="Lawyer Wafaa Abdulaziz">المحامية وفاء عبدالعزيز</h3>
+                <p data-ar="مؤسسة المكتب" data-en="Founder of the Firm">مؤسسة المكتب</p>
+            </div>
+            
+            <div class="about-text" data-aos="fade-left">
+                <h3 data-ar="عن المكتب" data-en="About the Firm">عن المكتب</h3>
+                <p data-ar="مكتب وفاء عبدالعزيز للمحاماة هو مكتب قانوني متخصص يقدم خدمات قانونية شاملة في المملكة العربية السعودية. نتميز بخبرتنا الواسعة في مختلف المجالات القانونية ونلتزم بتقديم خدمات قانونية عالية الجودة لعملائنا." data-en="Wafaa Abdulaziz Law Firm is a specialized law firm providing comprehensive legal services in the Kingdom of Saudi Arabia. We are distinguished by our extensive experience in various legal fields and are committed to providing high-quality legal services to our clients.">
+                    مكتب وفاء عبدالعزيز للمحاماة هو مكتب قانوني متخصص يقدم خدمات قانونية شاملة في المملكة العربية السعودية. نتميز بخبرتنا الواسعة في مختلف المجالات القانونية ونلتزم بتقديم خدمات قانونية عالية الجودة لعملائنا.
+                </p>
+                <p data-ar="نؤمن بأن كل قضية فريدة وتستحق اهتماماً خاصاً. لذلك نعمل بشكل وثيق مع عملائنا لفهم احتياجاتهم وتقديم حلول قانونية مبتكرة ومخصصة." data-en="We believe that every case is unique and deserves special attention. Therefore, we work closely with our clients to understand their needs and provide innovative and customized legal solutions.">
+                    نؤمن بأن كل قضية فريدة وتستحق اهتماماً خاصاً. لذلك نعمل بشكل وثيق مع عملائنا لفهم احتياجاتهم وتقديم حلول قانونية مبتكرة ومخصصة.
+                </p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label" data-ar="سنوات خبرة" data-en="Years Experience">سنوات خبرة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label" data-ar="قضية ناجحة" data-en="Successful Cases">قضية ناجحة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label" data-ar="رضا العملاء" data-en="Client Satisfaction">رضا العملاء</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label" data-ar="دعم متواصل" data-en="Continuous Support">دعم متواصل</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title" data-ar="خدماتنا" data-en="Our Services">خدماتنا</h2>
+        <p class="section-subtitle" data-ar="نقدم مجموعة شاملة من الخدمات القانونية المتخصصة" data-en="We offer a comprehensive range of specialized legal services">
+            نقدم مجموعة شاملة من الخدمات القانونية المتخصصة
+        </p>
+        
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100" onclick="showServiceDetail('criminal')">
+                <div class="service-icon">🔒</div>
+                <h3 class="service-title" data-ar="القضايا الجنائية" data-en="Criminal Cases">القضايا الجنائية</h3>
+                <p class="service-description" data-ar="تمثيل قانوني كامل في جميع القضايا الجنائية مع التركيز على حماية حقوق المتهمين" data-en="Complete legal representation in all criminal cases with focus on protecting defendants' rights">
+                    تمثيل قانوني كامل في جميع القضايا الجنائية مع التركيز على حماية حقوق المتهمين
+                </p>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200" onclick="showServiceDetail('family')">
+                <div class="service-icon">👨‍👩‍👧‍👦</div>
+                <h3 class="service-title" data-ar="القضايا الأسرية" data-en="Family Cases">القضايا الأسرية</h3>
+                <p class="service-description" data-ar="حل النزاعات الأسرية بطريقة ودية مع الحفاظ على مصالح جميع الأطراف" data-en="Resolving family disputes amicably while preserving the interests of all parties">
+                    حل النزاعات الأسرية بطريقة ودية مع الحفاظ على مصالح جميع الأطراف
+                </p>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300" onclick="showServiceDetail('commercial')">
+                <div class="service-icon">💼</div>
+                <h3 class="service-title" data-ar="القضايا التجارية" data-en="Commercial Cases">القضايا التجارية</h3>
+                <p class="service-description" data-ar="تمثيل الشركات في النزاعات التجارية وحماية مصالحهم التجارية" data-en="Representing companies in commercial disputes and protecting their business interests">
+                    تمثيل الشركات في النزاعات التجارية وحماية مصالحهم التجارية
+                </p>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400" onclick="showServiceDetail('corporate')">
+                <div class="service-icon">🏢</div>
+                <h3 class="service-title" data-ar="قضايا الشركات" data-en="Corporate Cases">قضايا الشركات</h3>
+                <p class="service-description" data-ar="استشارات قانونية للشركات في جميع مراحل التأسيس والتوسع" data-en="Legal consultations for companies at all stages of establishment and expansion">
+                    استشارات قانونية للشركات في جميع مراحل التأسيس والتوسع
+                </p>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="500" onclick="showServiceDetail('contract')">
+                <div class="service-icon">📝</div>
+                <h3 class="service-title" data-ar="عقود واتفاقيات" data-en="Contracts & Agreements">عقود واتفاقيات</h3>
+                <p class="service-description" data-ar="صياغة ومراجعة العقود والاتفاقيات القانونية بمهنية عالية" data-en="Drafting and reviewing legal contracts and agreements with high professionalism">
+                    صياغة ومراجعة العقود والاتفاقيات القانونية بمهنية عالية
+                </p>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="600" onclick="showServiceDetail('consultation')">
+                <div class="service-icon">💡</div>
+                <h3 class="service-title" data-ar="استشارات قانونية" data-en="Legal Consultations">استشارات قانونية</h3>
+                <p class="service-description" data-ar="تقديم استشارات قانونية دقيقة في جميع المجالات القانونية" data-en="Providing precise legal consultations in all legal areas">
+                    تقديم استشارات قانونية دقيقة في جميع المجالات القانونية
+                </p>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="700" onclick="showServiceDetail('arbitration')">
+                <div class="service-icon">⚖️</div>
+                <h3 class="service-title" data-ar="التحكيم والوساطة" data-en="Arbitration & Mediation">التحكيم والوساطة</h3>
+                <p class="service-description" data-ar="حل المنازعات بطريقة ودية عبر التحكيم والوساطة لتوفير الوقت والتكاليف" data-en="Resolving disputes amicably through arbitration and mediation to save time and costs">
+                    حل المنازعات بطريقة ودية عبر التحكيم والوساطة لتوفير الوقت والتكاليف
+                </p>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="800" onclick="showServiceDetail('memorandum')">
+                <div class="service-icon">📄</div>
+                <h3 class="service-title" data-ar="صياغة المذكرات القانونية" data-en="Legal Memorandum Drafting">صياغة المذكرات القانونية</h3>
+                <p class="service-description" data-ar="صياغة مذكرات دفاع وطلبات قانونية احترافية ومؤثرة في جميع القضايا" data-en="Drafting professional and impactful legal defense memoranda and requests in all cases">
+                    صياغة مذكرات دفاع وطلبات قانونية احترافية ومؤثرة في جميع القضايا
+                </p>
+            </div>
+        </div>
+
+        <!-- Service Detail Pages -->
+        <div id="serviceDetails">
+            <!-- Criminal Cases Detail -->
+            <div id="criminal-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">🔒</div>
+                    <h2 class="service-detail-title">القضايا الجنائية</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نقدم تمثيلاً قانونياً شاملاً في جميع أنواع القضايا الجنائية، بدءاً من مرحلة التحقيق وحتى صدور الحكم النهائي، مع التركيز على حماية حقوق المتهمين وضمان محاكمة عادلة.</p>
+                        <ul>
+                            <li>قضايا السرقة والسطو</li>
+                            <li>قضايا الاعتداء والضرب</li>
+                            <li>قضايا المخدرات والمؤثرات العقلية</li>
+                            <li>قضايا النصب والاحتيال</li>
+                            <li>قضايا القتل والشروع فيه</li>
+                            <li>قضايا التزوير والتزوير في المحررات</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>الحضور مع المتهم خلال مرحلة التحقيق</li>
+                            <li>صياغة مذكرات الدفاع والطلبات</li>
+                            <li>المرافعة أمام المحاكم الجنائية</li>
+                            <li>التقديم بالطعون والأحكام</li>
+                            <li>طلب إفراج مؤقت أو كفالة</li>
+                            <li>الاستشارات القانونية المستمرة</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>فريقنا القانوني يتميز بخبرة واسعة في القانون الجنائي السعودي، ونفهم عميق للإجراءات القانونية والأنظمة المعمول بها في المملكة. نضمن لكل متهم حقوقه القانونية كاملة ونقدم أفضل دفاعات ممكنة.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+
+            <!-- Family Cases Detail -->
+            <div id="family-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">👨‍👩‍👧‍👦</div>
+                    <h2 class="service-detail-title">القضايا الأسرية</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نتخصص في جميع القضايا الأسرية مع الحفاظ الكامل على سرية وخصوصية القضايا الأسرية، ونقدم حلولاً قانونية تحافظ على مصالح جميع الأطراف.</p>
+                        <ul>
+                            <li>قضايا الطلاق والخلع</li>
+                            <li>قضايا الحضانة والرؤية</li>
+                            <li>قضايا النفقة للأبناء والزوجة</li>
+                            <li>قضايا الميراث والوصية</li>
+                            <li>قضايا إثبات الزواج والطلاق</li>
+                            <li>قضايا الإرث والقسمة</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>صياغة عقود الزواج والطلاق</li>
+                            <li>التمثيل أمام المحاكم الأسرية</li>
+                            <li>حماية حقوق المرأة والأطفال</li>
+                            <li>تقديم الاستشارات الأسرية</li>
+                            <li>حل النزاعات الأسرية بالوساطة</li>
+                            <li>تنفيذ الأحكام الأسرية</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>نحن نتفهم الحساسية الخاصة للقضايا الأسرية ونعمل بسرية تامة لحل النزاعات بطريقة تحافظ على كرامة جميع الأطراف وتضمن حقوق القانونية للأبناء والزوجات.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+
+            <!-- Commercial Cases Detail -->
+            <div id="commercial-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">💼</div>
+                    <h2 class="service-detail-title">القضايا التجارية</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نقدم خدمات قانونية متخصصة للشركات والأفراد في جميع أنواع النزاعات التجارية، مع التركيز على حماية المصالح التجارية وتقليل المخاطر.</p>
+                        <ul>
+                            <li>نزاعات العقود التجارية</li>
+                            <li>قضايا الإفلاس والتصفية</li>
+                            <li>نزاعات الملكية الفكرية</li>
+                            <li>قضايا المنافسة غير المشروعة</li>
+                            <li>نزاعات الشراكة والاستثمار</li>
+                            <li>قضايا الضرائب والجمارك</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>التمثيل أمام المحاكم التجارية</li>
+                            <li>صياغة العقود التجارية</li>
+                            <li>الاستشارات التجارية</li>
+                            <li>حل النزاعات التجارية</li>
+                            <li>حماية الملكية الفكرية</li>
+                            <li>التحكيم التجاري</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>فريقنا يمتلك خبرة واسعة في القانون التجاري السعودي ونفهم عميق للبيئة التجارية في المملكة. نقدم حلولاً قانونية فعالة تحمي مصالح عملائنا التجارية.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+
+            <!-- Corporate Cases Detail -->
+            <div id="corporate-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">🏢</div>
+                    <h2 class="service-detail-title">قضايا الشركات</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نقدم خدمات قانونية شاملة للشركات في جميع مراحل دورة حياة الشركة، من التأسيس وحتى التوسع والاندماج.</p>
+                        <ul>
+                            <li>تأسيس الشركات</li>
+                            <li>تسجيل الشركات</li>
+                            <li>تعديل عقود التأسيس</li>
+                            <li>الاندماج والاستحواذ</li>
+                            <li>التصفية والإغلاق</li>
+                            <li>حوكمة الشركات</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>صياغة عقود التأسيس</li>
+                            <li>إجراءات التسجيل</li>
+                            <li>الاستشارات القانونية</li>
+                            <li>الامتثال القانوني</li>
+                            <li>إدارة الاجتماعات</li>
+                            <li>التمثيل أمام الجهات الرسمية</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>نحن نمتلك خبرة واسعة في قانون الشركات السعودي ونفهم عميق للإجراءات القانونية المتعلقة بتأسيس وإدارة الشركات في المملكة.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+
+            <!-- Contracts Detail -->
+            <div id="contract-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">📝</div>
+                    <h2 class="service-detail-title">عقود واتفاقيات</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نقدم خدمات صياغة ومراجعة العقود والاتفاقيات القانونية بمهنية عالية، مع التركيز على حماية مصالح عملائنا.</p>
+                        <ul>
+                            <li>عقود البيع والشراء</li>
+                            <li>عقود الإيجار</li>
+                            <li>عقود الشراكة</li>
+                            <li>عقود التوظيف</li>
+                            <li>اتفاقيات السرية</li>
+                            <li>عقود الخدمات</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>صياغة العقود</li>
+                            <li>مراجعة العقود</li>
+                            <li>التفاوض على الشروط</li>
+                            <li>تحديد المخاطر</li>
+                            <li>تعديل العقود</li>
+                            <li>الاستشارات التعاقدية</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>فريقنا يتميز بقدرة فائقة على صياغة عقود قانونية قوية ومتوازنة تحمي مصالح عملائنا وتقلل المخاطر القانونية.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+
+            <!-- Legal Consultations Detail -->
+            <div id="consultation-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">💡</div>
+                    <h2 class="service-detail-title">استشارات قانونية</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نقدم استشارات قانونية دقيقة ومفيدة في جميع المجالات القانونية، مع التركيز على تقديم حلول عملية وفعالة.</p>
+                        <ul>
+                            <li>استشارات جنائية</li>
+                            <li>استشارات أسرية</li>
+                            <li>استشارات تجارية</li>
+                            <li>استشارات شركات</li>
+                            <li>استشارات عقارية</li>
+                            <li>استشارات عمالية</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>تحليل القضايا</li>
+                            <li>تقديم المشورة القانونية</li>
+                            <li>تحديد الخيارات المتاحة</li>
+                            <li>تقييم المخاطر</li>
+                            <li>توصية بالإجراءات</li>
+                            <li>متابعة القضايا</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>فريقنا يمتلك خبرة واسعة في مختلف المجالات القانونية ونقدم استشارات دقيقة ومفيدة تساعد عملاءنا على اتخاذ قرارات قانونية صحيحة.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+
+            <!-- Arbitration Detail -->
+            <div id="arbitration-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">⚖️</div>
+                    <h2 class="service-detail-title">التحكيم والوساطة</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نقدم خدمات التحكيم والوساطة لحل النزاعات بطريقة ودية وسريعة، مع التركيز على حفظ العلاقات بين الأطراف.</p>
+                        <ul>
+                            <li>التحكيم التجاري</li>
+                            <li>التحكيم العمالي</li>
+                            <li>التحكيم العقاري</li>
+                            <li>الوساطة الأسرية</li>
+                            <li>الوساطة التجارية</li>
+                            <li>حل النزاعات البديلة</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>تعيين المحكمين</li>
+                            <li>إجراءات التحكيم</li>
+                            <li>الوساطة بين الأطراف</li>
+                            <li>صياغة اتفاقيات التحكيم</li>
+                            <li>تنفيذ أحكام التحكيم</li>
+                            <li>متابعة الإجراءات</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>نحن نمتلك خبرة واسعة في مجال التحكيم والوساطة، ونقدم حلولاً إبداعية للنزاعات تحافظ على العلاقات التجارية والأسرية وتوفر الوقت والتكاليف على عملائنا.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+
+            <!-- Legal Memorandum Detail -->
+            <div id="memorandum-detail" class="service-detail">
+                <div class="service-detail-header">
+                    <div class="service-detail-icon">📄</div>
+                    <h2 class="service-detail-title">صياغة المذكرات القانونية</h2>
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-section">
+                        <h3>نطاق الخدمة</h3>
+                        <p>نصيغ مذكرات دفاع وطلبات قانونية احترافية ومؤثرة في جميع القضايا والمنازعات مع الالتزام بالمعايير القانونية والإجرائية.</p>
+                        <ul>
+                            <li>مذكرات الدفاع في القضايا الجنائية</li>
+                            <li>مذكرات الدفاع في القضايا المدنية</li>
+                            <li>الطلبات العاجلة والمستعجلة</li>
+                            <li>مذكرات الطعن في الأحكام</li>
+                            <li>مذكرات الاستئناف</li>
+                            <li>مذكرات النقض</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>الخدمات المقدمة</h3>
+                        <ul>
+                            <li>تحليل القضية بشكل شامل</li>
+                            <li>جمع الأدلة والبراهين</li>
+                            <li>صياغة الحجج القانونية</li>
+                            <li>الاستشهاد بالسوابق القضائي</li>
+                            <li>مراجعة وتعديل المذكرات</li>
+                            <li>تقديم المذكرات للمحاكم</li>
+                        </ul>
+                    </div>
+                    <div class="service-detail-section">
+                        <h3>لماذا تختارنا</h3>
+                        <p>فريقنا يتميز بقدرة فائقة على صياغة مذكرات قانونية مؤثرة ومقنعة، مع الالتزام بالمعايير القانونية والإجرائية، مما يضمن أفضل نتائج ممكنة لعملائنا.</p>
+                    </div>
+                </div>
+                <button class="back-to-services" onclick="hideServiceDetail()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للخدمات</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <h2 class="section-title" data-ar="آراء العملاء" data-en="Client Testimonials">آراء العملاء</h2>
+        <p class="section-subtitle" data-ar="ماذا يقول عملاؤنا عنا - شهادات حقيقية من عملاء راضين" data-en="What our clients say about us - Real testimonials from satisfied clients">
+            ماذا يقول عملاؤنا عنا - شهادات حقيقية من عملاء راضين
+        </p>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial-text" data-ar="'خدمات قانونية ممتازة واحترافية عالية. ساعدتني المحامية وفاء في قضية عائلية معقدة وحققت نتيجة إيجابية تفوق توقعاتي. أنصح بها بشدة.'" data-en="'Excellent legal services and high professionalism. Lawyer Wafaa helped me in a complex family case and achieved a positive result that exceeded my expectations. I highly recommend her.'">
+                    'خدمات قانونية ممتازة واحترافية عالية. ساعدتني المحامية وفاء في قضية عائلية معقدة وحققت نتيجة إيجابية تفوق توقعاتي. أنصح بها بشدة.'
+                </div>
+                <div class="testimonial-author" data-ar="أحمد محمد العلي" data-en="Ahmed Mohammed Al-Ali">أحمد محمد العلي</div>
+                <div class="testimonial-role" data-ar="رجل أعمال - الرياض" data-en="Businessman - Riyadh">رجل أعمال - الرياض</div>
+            </div>
+            
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-text" data-ar="'أفضل محامية تعاملت معها. متخصصة في القضايا التجارية وتقدم استشارات دقيقة ومفيدة. ساعدتنا في حل نزاع تجاري معقد بسرعة وكفاءة.'" data-en="'The best lawyer I have dealt with. Specialized in commercial cases and provides precise and useful consultations. She helped us resolve a complex commercial dispute quickly and efficiently.'">
+                    'أفضل محامية تعاملت معها. متخصصة في القضايا التجارية وتقدم استشارات دقيقة ومفيدة. ساعدتنا في حل نزاع تجاري معقد بسرعة وكفاءة.'
+                </div>
+                <div class="testimonial-author" data-ar="فاطمة السعيد" data-en="Fatima Al-Saeed">فاطمة السعيد</div>
+                <div class="testimonial-role" data-ar="مديرة شركة - جدة" data-en="Company Manager - Jeddah">مديرة شركة - جدة</div>
+            </div>
+            
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial-text" data-ar="'تعامل احترافي وسرية تامة. ساعدتني في قضية جنائية وحققت أفضل نتيجة ممكنة. أشكرها على تفانيها ودعمها المستمر.'" data-en="'Professional handling and complete confidentiality. Helped me in a criminal case and achieved the best possible result. I thank her for her dedication and continuous support.'">
+                    'تعامل احترافي وسرية تامة. ساعدتني في قضية جنائية وحققت أفضل نتيجة ممكنة. أشكرها على تفانيها ودعمها المستمر.'
+                </div>
+                <div class="testimonial-author" data-ar="خالد الرشيد" data-en="Khalid Al-Rashid">خالد الرشيد</div>
+                <div class="testimonial-role" data-ar="مهندس - الدمام" data-en="Engineer - Dammam">مهندس - الدمام</div>
+            </div>
+            
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="testimonial-text" data-ar="'استشارات قانونية دقيقة ومفيدة. ساعدتنا في صياغة عقود تجارية معقدة وحماية حقوق الشركة. محامية متميزة وموثوقة.'" data-en="'Precise and useful legal consultations. Helped us draft complex commercial contracts and protect company rights. A distinguished and trusted lawyer.'">
+                    'استشارات قانونية دقيقة ومفيدة. ساعدتنا في صياغة عقود تجارية معقدة وحماية حقوق الشركة. محامية متميزة وموثوقة.'
+                </div>
+                <div class="testimonial-author" data-ar="نورة الأحمري" data-en="Noura Al-Ahmari">نورة الأحمري</div>
+                <div class="testimonial-role" data-ar="صاحبة مشروع - مكة" data-en="Business Owner - Mecca">صاحبة مشروع - مكة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title" data-ar="اتصل بنا" data-en="Contact Us">اتصل بنا</h2>
+        <p class="section-subtitle" data-ar="نحن هنا لمساعدتك في جميع احتياجاتك القانونية - تواصل معنا اليوم" data-en="We are here to help you with all your legal needs - Contact us today">
+            نحن هنا لمساعدتك في جميع احتياجاتك القانونية - تواصل معنا اليوم
+        </p>
+        
+        <div class="contact-grid">
+            <div class="contact-info" data-aos="fade-up">
+                <h3 data-ar="معلومات الاتصال" data-en="Contact Information">معلومات الاتصال</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4 data-ar="العنوان" data-en="Address">العنوان</h4>
+                        <p data-ar="FM78+44X، الخالدية، المدينة المنورة 42317" data-en="FM78+44X, Al Khalidiyah, Medina 42317">FM78+44X، الخالدية، المدينة المنورة 42317</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4 data-ar="الهاتف" data-en="Phone">الهاتف</h4>
+                        <p dir="ltr">059 616 6542</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <h4 data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</h4>
+                        <p dir="ltr">info@wafaa-law.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <h4 data-ar="ساعات العمل" data-en="Working Hours">ساعات العمل</h4>
+                        <p data-ar="الأحد - الخميس: 9:00 ص - 6:00 م" data-en="Sunday - Thursday: 9:00 AM - 6:00 PM">الأحد - الخميس: 9:00 ص - 6:00 م</p>
+                        <p data-ar="الجمعة: عطلة أسبوعية" data-en="Friday: Weekend Holiday">الجمعة: عطلة أسبوعية</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container" data-aos="fade-up">
+                <iframe src="https://www.google.com/maps?q=FM78+44X+مكتب+وفاء+عبدالعزيز+للمحاماة،+الخالدية،+المدينة+المنورة+42317&ftid=0x15bd95007f5a3551:0x9d0139918818d1b7&entry=gps&shh=CAE&lucs=,94297699,94284490,94231188,94280568,47071704,94218641,94282134,94286869&g_ep=CAISEjI2LjE3LjIuOTAyNzg4MTI0MBgAIIgnKkgsOTQyOTc2OTksOTQyODQ0OTAsOTQyMzExODgsOTQyODA1NjgsNDcwNzE3MDQsOTQyMTg2NDEsOTQyODIxMzQsOTQyODY4NjlCAlNB&skid=165c67cf-9073-416a-ab2c-967a36828cfb&g_st=iw&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        
+        <div class="form-container" data-aos="fade-up">
+            <h3 id="consultation" data-ar="احجز استشارة قانونية" data-en="Book Legal Consultation">احجز استشارة قانونية</h3>
+            <form id="consultationForm">
+                <div class="form-group">
+                    <label data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل *</label>
+                    <input type="text" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني *</label>
+                    <input type="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label data-ar="نوع القضية" data-en="Case Type">نوع القضية *</label>
+                    <select name="caseType" required>
+                        <option value="" data-ar="اختر نوع القضية" data-en="Select Case Type">اختر نوع القضية</option>
+                        <option value="criminal" data-ar="قضية جنائية" data-en="Criminal Case">قضية جنائية</option>
+                        <option value="family" data-ar="قضية أسرية" data-en="Family Case">قضية أسرية</option>
+                        <option value="commercial" data-ar="قضية تجارية" data-en="Commercial Case">قضية تجارية</option>
+                        <option value="corporate" data-ar="قضية شركات" data-en="Corporate Case">قضية شركات</option>
+                        <option value="contract" data-ar="عقود واتفاقيات" data-en="Contracts & Agreements">عقود واتفاقيات</option>
+                        <option value="consultation" data-ar="استشارة قانونية عامة" data-en="General Legal Consultation">استشارة قانونية عامة</option>
+                        <option value="arbitration" data-ar="تحكيم ووساطة" data-en="Arbitration & Mediation">تحكيم ووساطة</option>
+                        <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label data-ar="الرسالة" data-en="Message">الرسالة *</label>
+                    <textarea name="message" rows="4" required placeholder="يرجى تقديم وصف موجز لقضيتك أو استشارتك المطلوبة..."></textarea>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <button type="submit" class="btn-primary" data-ar="احجز استشارة الآن" data-en="Book Consultation Now">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>احجز استشارة الآن</span>
+                    </button>
+                    <a href="https://wa.me/966596166542" class="btn-secondary" target="_blank" data-ar="تواصل عبر واتساب" data-en="Contact via WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>تواصل عبر واتساب</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-ar="مكتب وفاء عبدالعزيز للمحاماة" data-en="Wafaa Abdulaziz Law Firm">مكتب وفاء عبدالعزيز للمحاماة</h3>
+                <p data-ar="خدمات قانونية متخصصة وموثوقة في المملكة العربية السعودية بخبرة تزيد عن 10 سنوات" data-en="Specialized and trusted legal services in the Kingdom of Saudi Arabia with over 10 years of experience">
+                    خدمات قانونية متخصصة وموثوقة في المملكة العربية السعودية بخبرة تزيد عن 10 سنوات
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                    <li><a href="#about" data-ar="من نحن" data-en="About Us">من نحن</a></li>
+                    <li><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+                    <li><a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 data-ar="معلومات الاتصال" data-en="Contact Info">معلومات الاتصال</h3>
+                <p>📞 059 616 6542</p>
+                <p>✉️ info@wafaa-law.com</p>
+                <p>📍 FM78+44X، الخالدية، المدينة المنورة 42317</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3 data-ar="تابعنا" data-en="Follow Us">تابعنا</h3>
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p data-ar="جميع الحقوق محفوظة © 2024 مكتب وفاء عبدالعزيز للمحاماة" data-en="All rights reserved © 2024 Wafaa Abdulaziz Law Firm">
+                جميع الحقوق محفوظة © 2024 مكتب وفاء عبدالعزيز للمحاماة
+            </p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/966596166542" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+            disable: window.innerWidth < 768
+        });
+
+        // Language Toggle Functionality
+        let currentLanguage = 'ar';
+
+        function toggleLanguage() {
+            const html = document.documentElement;
+            const langToggle = document.querySelector('.language-toggle');
+            
+            if (currentLanguage === 'ar') {
+                currentLanguage = 'en';
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                langToggle.textContent = 'العربية';
+                updateContent('en');
+            } else {
+                currentLanguage = 'ar';
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                langToggle.textContent = 'EN';
+                updateContent('ar');
+            }
+        }
+
+        function updateContent(lang) {
+            document.querySelectorAll('[data-ar][data-en]').forEach(element => {
+                element.textContent = element.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
+            });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('overlay');
+            
+            mobileMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Service Detail Functions
+        function showServiceDetail(serviceType) {
+            // Hide all service details
+            document.querySelectorAll('.service-detail').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Hide services grid
+            document.querySelector('.services-grid').style.display = 'none';
+            
+            // Show the selected service detail
+            const detailElement = document.getElementById(serviceType + '-detail');
+            if (detailElement) {
+                detailElement.classList.add('active');
+                
+                // Scroll to service detail
+                detailElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function hideServiceDetail() {
+            // Hide all service details
+            document.querySelectorAll('.service-detail').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Show services grid
+            document.querySelector('.services-grid').style.display = 'grid';
+            
+            // Scroll to services section
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const headerOffset = window.innerWidth < 768 ? 70 : 100;
+                const elementPosition = section.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (window.innerWidth < 768) {
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    const overlay = document.getElementById('overlay');
+                    if (mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                        overlay.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                }
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // Header Scroll Effect
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const scrollToTop = document.getElementById('scrollToTop');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 100) {
+                header.classList.add('scrolled');
+                scrollToTop.classList.add('visible');
+            } else {
+                header.classList.remove('scrolled');
+                scrollToTop.classList.remove('visible');
+            }
+            
+            // Hide/show header on scroll (mobile)
+            if (window.innerWidth < 768) {
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+                lastScrollTop = scrollTop;
+            }
+        });
+
+        // Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Form Submission Handler - Send via WhatsApp
+        document.getElementById('consultationForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Get case type text in Arabic
+            const caseTypeText = this.querySelector(`option[value="${data.caseType}"]`).textContent;
+            
+            // Create WhatsApp message with all form data
+            const whatsappMessage = currentLanguage === 'ar' 
+                ? `📋 طلب استشارة قانونية جديد\n\n` +
+                  `👤 الاسم: ${data.name}\n` +
+                  `📧 البريد الإلكتروني: ${data.email}\n` +
+                  `📞 رقم الهاتف: ${data.phone}\n` +
+                  `⚖️ نوع القضية: ${caseTypeText}\n` +
+                  `📝 الرسالة: ${data.message}\n\n` +
+                  `🏛️ مكتب وفاء عبدالعزيز للمحاماة\n` +
+                  `📞 059 616 6542`
+                : `📋 New Legal Consultation Request\n\n` +
+                  `👤 Name: ${data.name}\n` +
+                  `📧 Email: ${data.email}\n` +
+                  `📞 Phone: ${data.phone}\n` +
+                  `⚖️ Case Type: ${caseTypeText}\n` +
+                  `📝 Message: ${data.message}\n\n` +
+                  `🏛️ Wafaa Abdulaziz Law Firm\n` +
+                  `📞 059 616 6542`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // Open WhatsApp with pre-filled message
+            const whatsappUrl = `https://wa.me/966596166542?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Show success message
+            const successMessage = currentLanguage === 'ar' 
+                ? 'تم فتح الواتساب لإرسال طلب الاستشارة! يرجى إرسال الرسالة.'
+                : 'WhatsApp opened to send consultation request! Please send the message.';
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'success-message';
+            messageDiv.textContent = successMessage;
+            messageDiv.style.cssText = `
+                background: linear-gradient(135deg, #25d366, #128c7e);
+                color: white;
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+                text-align: center;
+                font-weight: 500;
+            `;
+            
+            this.appendChild(messageDiv);
+            this.reset();
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        });
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 800);
+        });
+
+        // Touch-friendly interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add touch feedback for buttons and cards
+            const touchElements = document.querySelectorAll('.service-card, .testimonial-card, .contact-item, .btn-primary, .btn-secondary');
+            
+            touchElements.forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                element.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+
+        // Prevent zoom on input focus (mobile)
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0');
+                });
+                
+                input.addEventListener('blur', () => {
+                    document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=device-width, initial-scale=1.0');
+                });
+            });
+        });
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                window.scrollTo(0, 0);
+            }, 100);
+        });
+
+        // Performance optimization for mobile
+        if (window.innerWidth < 768) {
+            // Reduce animations on mobile for better performance
+            const style = document.createElement('style');
+            style.textContent = `
+                * {
+                    animation-duration: 0.5s !important;
+                    transition-duration: 0.3s !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
