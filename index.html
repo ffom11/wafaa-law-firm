@@ -229,6 +229,7 @@
             height: var(--mobile-header-height);
             background: rgba(15, 31, 51, 0.95);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             z-index: 1000;
             transition: all 0.3s ease;
             box-shadow: 0 2px 20px rgba(0,0,0,0.1);
@@ -1654,7 +1655,7 @@
             </div>
             
             <div class="map-container" data-aos="fade-up">
-                <iframe src="https://www.google.com/maps?q=FM78+44X+مكتب+وفاء+عبدالعزيز+للمحاماة،+الخالدية،+المدينة+المنورة+42317&ftid=0x15bd95007f5a3551:0x9d0139918818d1b7&entry=gps&shh=CAE&lucs=,94297699,94284490,94231188,94280568,47071704,94218641,94282134,94286869&g_ep=CAISEjI2LjE3LjIuOTAyNzg4MTI0MBgAIIgnKkgsOTQyOTc2OTksOTQyODQ0OTAsOTQyMzExODgsOTQyODA1NjgsNDcwNzE3MDQsOTQyMTg2NDEsOTQyODIxMzQsOTQyODY4NjlCAlNB&skid=165c67cf-9073-416a-ab2c-967a36828cfb&g_st=iw&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <iframe src="https://www.google.com/maps?q=FM78+44X+مكتب+وفاء+عبدالعزيز+للمحاماة،+الخالدية،+المدينة+المنورة+42317&ftid=0x15bd95007f5a3551:0x9d0139918818d1b7&entry=gps&shh=CAE&lucs=,94297699,94284490,94231188,94280568,47071704,94218641,94282134,94286869&g_ep=CAISEjI2LjE3LjIuOTAyNzg4MTI0MBgAIIgnKkgsOTQyOTc2OTksOTQyODQ0OTAsOTQyMzExODgsOTQyODA1NjgsNDcwNzE3MDQsOTQyMTg2NDEsOTQyODIxMzQsOTQyODY4NjlCAlNB&skid=165c67cf-9073-416a-ab2c-967a36828cfb&g_st=iw&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="موقع مكتب وفاء عبدالعزيز للمحاماة في المدينة المنورة"></iframe>
             </div>
         </div>
         
@@ -1663,22 +1664,22 @@
             <form id="consultationForm">
                 <div class="form-group">
                     <label data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل *</label>
-                    <input type="text" name="name" required>
+                    <input type="text" name="name" required placeholder="أدخل اسمك الكامل">
                 </div>
                 
                 <div class="form-group">
                     <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني *</label>
-                    <input type="email" name="email" required>
+                    <input type="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
                 </div>
                 
                 <div class="form-group">
                     <label data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف *</label>
-                    <input type="tel" name="phone" required>
+                    <input type="tel" name="phone" required placeholder="أدخل رقم هاتفك">
                 </div>
                 
                 <div class="form-group">
                     <label data-ar="نوع القضية" data-en="Case Type">نوع القضية *</label>
-                    <select name="caseType" required>
+                    <select name="caseType" required title="اختر نوع القضية">
                         <option value="" data-ar="اختر نوع القضية" data-en="Select Case Type">اختر نوع القضية</option>
                         <option value="criminal" data-ar="قضية جنائية" data-en="Criminal Case">قضية جنائية</option>
                         <option value="family" data-ar="قضية أسرية" data-en="Family Case">قضية أسرية</option>
@@ -1701,7 +1702,7 @@
                         <i class="fas fa-calendar-check"></i>
                         <span>احجز استشارة الآن</span>
                     </button>
-                    <a href="https://wa.me/966596166542" class="btn-secondary" target="_blank" data-ar="تواصل عبر واتساب" data-en="Contact via WhatsApp">
+                    <a href="https://wa.me/966596166542" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-ar="تواصل عبر واتساب" data-en="Contact via WhatsApp">
                         <i class="fab fa-whatsapp"></i>
                         <span>تواصل عبر واتساب</span>
                     </a>
@@ -1740,13 +1741,13 @@
             <div class="footer-section">
                 <h3 data-ar="تابعنا" data-en="Follow Us">تابعنا</h3>
                 <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
-                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'">
+                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'" title="Twitter">
                         <i class="fab fa-twitter"></i>
                     </a>
-                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'">
+                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'" title="LinkedIn">
                         <i class="fab fa-linkedin"></i>
                     </a>
-                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'">
+                    <a href="#" style="font-size: 1.3rem; color: var(--white); transition: color 0.3s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--white)'" title="Instagram">
                         <i class="fab fa-instagram"></i>
                     </a>
                 </div>
@@ -1761,7 +1762,7 @@
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/966596166542" class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/966596166542" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="تواصل معنا عبر واتساب">
         <i class="fab fa-whatsapp"></i>
     </a>
 
